@@ -74,14 +74,14 @@ export default function Projects() {
               className="glass rounded-2xl overflow-hidden group border border-white/5 hover:border-neon-blue/30 transition-all duration-500"
             >
               <div className="block h-full">
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative aspect-video w-full overflow-hidden bg-dark-bg/60">
                   <img 
                     src={normalizeImageUrl(project.image)} 
                     alt={project.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-bg to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/60 to-transparent pointer-events-none" />
                 </div>
 
                 <div className="p-8">
