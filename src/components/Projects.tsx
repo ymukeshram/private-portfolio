@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { db } from '../lib/firebase';
+import { normalizeImageUrl } from '../lib/imageUrl';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 
 export default function Projects() {
@@ -75,7 +76,7 @@ export default function Projects() {
               <div className="block h-full">
                 <div className="relative h-48 overflow-hidden">
                   <img 
-                    src={project.image} 
+                    src={normalizeImageUrl(project.image)} 
                     alt={project.title} 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     referrerPolicy="no-referrer"

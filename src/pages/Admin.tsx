@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { normalizeImageUrl } from '../lib/imageUrl';
 import { auth, googleProvider, db, storage, ADMIN_EMAIL } from '../lib/firebase';
 import { signInWithPopup, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { 
@@ -797,32 +798,30 @@ export default function Admin() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-white/60 mb-2">Project Image Link / Upload</label>
-                        <div className="flex flex-col gap-4">
+                        <label className="block text-sm font-medium text-white/60 mb-2">Project Image / Google Drive Link</label>
+                        <div className="flex flex-col gap-3">
                           <input 
                             required
                             className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-neon-blue outline-none"
-                            placeholder="https://..."
+                            placeholder="Paste Google Drive share link or direct image URL..."
                             value={projectForm.image}
-                            onChange={e => setProjectForm({...projectForm, image: e.target.value})}
+                            onChange={e => setProjectForm({...projectForm, image: normalizeImageUrl(e.target.value)})}
                           />
-                          <label className="flex items-center justify-center p-8 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 border-2 border-dashed border-white/10 transition-all">
-                            <div className="text-center">
-                              {uploadingType === 'project' ? (
-                                <Loader2 className="w-8 h-8 animate-spin mx-auto text-neon-blue" />
-                              ) : (
-                                <>
-                                  <Upload size={24} className="mx-auto mb-2 text-white/40" />
-                                  <p className="text-xs text-white/40">Upload Project Image</p>
-                                </>
-                              )}
-                            </div>
-                            <input type="file" className="hidden" onChange={e => handleFileUpload(e, 'project')} />
-                          </label>
+                          <p className="text-[11px] text-white/40">
+                            Tip: In Google Drive, set the image to <span className="text-white/70">Anyone with the link</span> and paste the share link — it converts to a thumbnail automatically.
+                          </p>
                           {projectForm.image && (
-                            <p className="text-[10px] text-green-400 font-mono flex items-center gap-1">
-                              <ChevronRight size={10} /> Image Set: {projectForm.image.substring(0, 50)}...
-                            </p>
+                            <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40">
+                              <img
+                                src={normalizeImageUrl(projectForm.image)}
+                                alt="Thumbnail preview"
+                                className="w-full h-40 object-cover"
+                                referrerPolicy="no-referrer"
+                              />
+                              <p className="px-3 py-2 text-[10px] text-green-400 font-mono flex items-center gap-1 truncate">
+                                <ChevronRight size={10} /> Thumbnail URL: {normalizeImageUrl(projectForm.image)}
+                              </p>
+                            </div>
                           )}
                         </div>
                       </div>
