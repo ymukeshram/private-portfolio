@@ -57,7 +57,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex flex-col items-center mb-16">
           <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
             Featured <span className="text-gradient">Projects</span>
@@ -74,7 +74,7 @@ export default function Projects() {
               className="glass rounded-2xl overflow-hidden group border border-white/5 hover:border-neon-blue/30 transition-all duration-500"
             >
               <div className="block h-full">
-                <div className="relative aspect-video w-full overflow-hidden bg-dark-bg/60">
+                <div className="relative w-full h-72 sm:h-80 md:h-96 overflow-hidden bg-dark-bg/60">
                   <img 
                     src={normalizeImageUrl(project.image)} 
                     alt={project.title} 
