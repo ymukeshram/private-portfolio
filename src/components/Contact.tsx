@@ -6,23 +6,14 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl font-display font-bold mb-4"
-          >
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
             Get In <span className="text-gradient">Touch</span>
-          </motion.h2>
+          </h2>
           <div className="w-20 h-1 bg-neon-blue rounded-full" />
         </div>
 
         <div className="grid lg:grid-cols-1 gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col items-center text-center"
-          >
+          <div className="flex flex-col items-center text-center">
             <h3 className="text-2xl font-display font-bold mb-8">Let's build something amazing together</h3>
             <p className="text-white/60 mb-12 text-lg max-w-2xl">
               I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
@@ -75,7 +66,7 @@ export default function Contact() {
                 </motion.a>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

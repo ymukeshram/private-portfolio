@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
-import BackgroundParticles from '../components/BackgroundParticles';
 import { db, auth } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { Code2, Edit3 } from 'lucide-react';
@@ -50,7 +49,6 @@ export default function SkillsPage() {
 
   return (
     <div className="relative overflow-x-hidden min-h-screen">
-      <BackgroundParticles />
       <Navbar />
       
       <main className="pt-32 pb-24 px-6">
@@ -87,19 +85,16 @@ export default function SkillsPage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {displaySkills.map((skill, idx) => (
-              <motion.div
+            {displaySkills.map((skill) => (
+              <div
                 key={skill.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: idx * 0.05 }}
                 className="glass p-6 rounded-2xl flex items-center gap-4 group hover:border-neon-blue/30 transition-all border border-white/5"
               >
                 <div className="p-3 bg-neon-blue/10 rounded-xl text-neon-blue group-hover:bg-neon-blue group-hover:text-dark-bg transition-all">
                   <Code2 size={20} />
                 </div>
                 <span className="font-bold text-lg">{skill.name}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
 

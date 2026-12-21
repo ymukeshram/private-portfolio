@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Award, GraduationCap, Briefcase } from 'lucide-react';
 import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
@@ -37,13 +36,9 @@ function TimelineSection({ title, data }: { title: string; data: any[] }) {
   return (
     <div className="mb-24">
       <div className="flex flex-col items-center mb-16">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-3xl md:text-5xl font-display font-bold mb-4"
-        >
+        <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
           {title.split(' ')[0]} <span className="text-gradient">{title.split(' ').slice(1).join(' ')}</span>
-        </motion.h2>
+        </h2>
         <div className="w-20 h-1 bg-neon-blue rounded-full" />
       </div>
 
@@ -52,12 +47,8 @@ function TimelineSection({ title, data }: { title: string; data: any[] }) {
 
         <div className="flex flex-col gap-12">
           {data.map((item, idx) => (
-            <motion.div
+            <div
               key={(item.title || item.role) + item.date}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
               className={`relative flex flex-col md:flex-row items-center gap-8 ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
             >
               <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-dark-bg border-2 border-neon-blue -translate-x-1/2 z-10 hidden md:block" />
@@ -80,7 +71,7 @@ function TimelineSection({ title, data }: { title: string; data: any[] }) {
                 </div>
               </div>
               <div className="hidden md:block w-1/2" />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

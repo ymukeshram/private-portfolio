@@ -30,11 +30,7 @@ export default function Hero() {
   return (
     <section id="home" className="min-h-screen flex flex-col items-center justify-center pt-20 px-6 relative overflow-hidden">
       <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div>
           <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
             Hi, I'm <br />
             <span className="text-gradient">Yenduri Mukesh Ram</span>
@@ -59,14 +55,9 @@ export default function Hero() {
               Download Resume <Download size={18} />
             </motion.a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative flex justify-center"
-        >
+        <div className="relative flex justify-center">
           <div className="relative w-64 h-80 md:w-80 md:h-[450px]">
             {/* Animated Rings */}
             <motion.div 
@@ -94,22 +85,17 @@ export default function Hero() {
               />
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
         <span className="text-xs font-mono text-white/30 uppercase tracking-widest">Scroll Down</span>
         <motion.div 
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
           className="w-1 h-10 bg-gradient-to-b from-neon-blue to-transparent rounded-full"
         />
-      </motion.div>
+      </div>
     </section>
   );
 }

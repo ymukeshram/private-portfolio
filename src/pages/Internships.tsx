@@ -1,12 +1,9 @@
-import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import InternshipsSection from '../components/InternshipsSection';
-import BackgroundParticles from '../components/BackgroundParticles';
 
 export default function InternshipsPage() {
   return (
     <div className="relative overflow-x-hidden min-h-screen">
-      <BackgroundParticles />
       <Navbar />
       <main className="pt-32">
         <InternshipsSection />

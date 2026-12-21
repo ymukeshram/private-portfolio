@@ -29,10 +29,6 @@
     @apply bg-white/5 backdrop-blur-lg border border-white/10;
   }
   
-  .content-auto {
-    content-visibility: auto;
-  }
-  
   .neon-border {
     @apply border border-neon-blue/50 shadow-[0_0_15px_rgba(0,242,255,0.3)];
   }

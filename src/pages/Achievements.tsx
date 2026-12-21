@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
-import BackgroundParticles from '../components/BackgroundParticles';
 import { db, auth } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { Award, Edit3, Calendar, Building2, ExternalLink } from 'lucide-react';
@@ -43,7 +42,6 @@ export default function AchievementsPage() {
 
   return (
     <div className="relative overflow-x-hidden min-h-screen">
-      <BackgroundParticles />
       <Navbar />
       
       <main className="pt-32 pb-24 px-6">
@@ -80,13 +78,9 @@ export default function AchievementsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {displayAchievements.map((achievement, idx) => (
-              <motion.div
+            {displayAchievements.map((achievement) => (
+              <div
                 key={achievement.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                viewport={{ once: true }}
                 className="glass p-8 rounded-3xl border border-white/5 hover:border-neon-blue/30 transition-all group relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
@@ -128,7 +122,7 @@ export default function AchievementsPage() {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 

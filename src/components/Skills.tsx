@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 
@@ -40,13 +39,9 @@ export default function Skills() {
     <section id="skills" className="py-24 relative overflow-hidden bg-white/[0.01]">
       <div className="max-w-6xl mx-auto px-6 mb-16">
         <div className="flex flex-col items-center">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl font-display font-bold mb-4 text-center"
-          >
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 text-center">
             Technical <span className="text-gradient">Arsenal</span>
-          </motion.h2>
+          </h2>
           <div className="w-20 h-1 bg-neon-blue rounded-full" />
         </div>
       </div>

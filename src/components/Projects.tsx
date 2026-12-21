@@ -58,24 +58,17 @@ export default function Projects() {
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl font-display font-bold mb-4"
-          >
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
             Featured <span className="text-gradient">Projects</span>
-          </motion.h2>
+          </h2>
           <div className="w-20 h-1 bg-neon-blue rounded-full" />
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {displayProjects.map((project, idx) => (
+          {displayProjects.map((project) => (
             <motion.div
               layout
               key={project.id || project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
               whileHover={{ y: -10 }}
               className="glass rounded-2xl overflow-hidden group border border-white/5 hover:border-neon-blue/30 transition-all duration-500"
             >

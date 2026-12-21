@@ -206,13 +206,9 @@ export default function CertificationsSection() {
     <section id="certifications" className="py-24 px-6 relative overflow-hidden min-h-screen">
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="flex flex-col items-center mb-16 text-center">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-display font-bold mb-4"
-          >
+          <h2 className="text-4xl md:text-6xl font-display font-bold mb-4">
             Professional <span className="text-gradient">Certifications</span>
-          </motion.h2>
+          </h2>
           <div className="w-24 h-1.5 bg-neon-blue rounded-full mb-8" />
           
           <p className="text-white/60 max-w-2xl text-lg mb-12">
@@ -271,7 +267,6 @@ export default function CertificationsSection() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.3 }}
                   className="glass group rounded-3xl p-6 hover:border-neon-blue/40 transition-all duration-500 flex flex-col h-full"
                 >

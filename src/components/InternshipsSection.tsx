@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { Briefcase, ExternalLink, Code2 } from 'lucide-react';
@@ -29,13 +28,9 @@ export default function InternshipsSection() {
     <section id="internships" className="py-24 px-6 relative overflow-hidden min-h-[60vh]">
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="flex flex-col items-center mb-16 text-center">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-display font-bold mb-4"
-          >
+          <h2 className="text-4xl md:text-6xl font-display font-bold mb-4">
             My <span className="text-gradient">Internships</span>
-          </motion.h2>
+          </h2>
           <div className="w-24 h-1.5 bg-neon-blue rounded-full" />
         </div>
 
@@ -47,12 +42,9 @@ export default function InternshipsSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-8">
-            {internships.map((internship, idx) => (
-              <motion.div
+            {internships.map((internship) => (
+              <div
                 key={internship.id}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
                 className="glass rounded-3xl p-8 md:p-12 group hover:border-neon-blue/40 transition-all duration-500"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
@@ -96,7 +88,7 @@ export default function InternshipsSection() {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

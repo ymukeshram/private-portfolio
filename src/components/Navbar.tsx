@@ -20,21 +20,19 @@ export default function Navbar() {
 
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
-    if (href.startsWith('/#') && location.pathname === '/') {
+    if (href === '/' && location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else if (href.startsWith('/#') && location.pathname === '/') {
       const id = href.split('#')[1];
       const element = document.getElementById(id);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'auto' });
       }
     }
   };
 
   return (
-    <motion.nav 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className="absolute top-0 left-0 right-0 z-50 flex justify-center p-6"
-    >
+    <nav className="absolute top-0 left-0 right-0 z-50 flex justify-center p-6">
       <div className="glass rounded-full px-8 py-3 flex items-center justify-between w-full max-w-5xl">
         <motion.div 
           whileHover={{ scale: 1.05 }}
@@ -95,6 +93,6 @@ export default function Navbar() {
           ))}
         </motion.div>
       )}
-    </motion.nav>
+    </nav>
   );
 }
