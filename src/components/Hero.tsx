@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 const roles = ["AI Enthusiast", "Developer", "Problem Solver"];
 
-export default function Hero() {
+function TypewriterRole() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -12,10 +12,11 @@ export default function Hero() {
   useEffect(() => {
     const currentRole = roles[roleIndex];
     const speed = isDeleting ? 50 : 150;
+    let pauseTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const timeout = setTimeout(() => {
       if (!isDeleting && displayText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 1500);
+        pauseTimeout = setTimeout(() => setIsDeleting(true), 1500);
       } else if (isDeleting && displayText === "") {
         setIsDeleting(false);
         setRoleIndex((prev) => (prev + 1) % roles.length);
@@ -24,9 +25,21 @@ export default function Hero() {
       }
     }, speed);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      if (pauseTimeout) clearTimeout(pauseTimeout);
+    };
   }, [displayText, isDeleting, roleIndex]);
 
+  return (
+    <p className="text-xl md:text-2xl text-white/60 font-medium">
+      {displayText}
+      <span className="animate-pulse text-neon-blue ml-1">|</span>
+    </p>
+  );
+}
+
+export default function Hero() {
   return (
     <section id="home" className="min-h-screen flex flex-col items-center justify-center pt-20 px-6 relative overflow-hidden">
       <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
@@ -36,10 +49,7 @@ export default function Hero() {
             <span className="text-gradient">Yenduri Mukesh Ram</span>
           </h1>
           <div className="h-8 mb-8">
-            <p className="text-xl md:text-2xl text-white/60 font-medium">
-              {displayText}
-              <span className="animate-pulse text-neon-blue ml-1">|</span>
-            </p>
+            <TypewriterRole />
           </div>
           
           <div className="flex flex-wrap gap-4">

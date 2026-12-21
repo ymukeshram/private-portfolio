@@ -27,11 +27,11 @@ function StarField() {
       <Stars 
         radius={100} 
         depth={50} 
-        count={7000} 
-        factor={6} 
+        count={2200} 
+        factor={5} 
         saturation={0} 
         fade 
-        speed={1.5} 
+        speed={1} 
       />
     </group>
   );
@@ -39,10 +39,10 @@ function StarField() {
 
 export default function BackgroundParticles() {
   return (
-    <div className="fixed inset-0 -z-10">
+    <div className="fixed inset-0 -z-10 pointer-events-none" style={{ contain: 'strict' }}>
       <Canvas 
         camera={{ position: [0, 0, 5], fov: 75 }} 
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
       >
         <color attach="background" args={['#050505']} />
