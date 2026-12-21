@@ -815,7 +815,7 @@ export default function Admin() {
                               <img
                                 src={normalizeImageUrl(projectForm.image)}
                                 alt="Thumbnail preview"
-                                className="w-full h-72 object-contain bg-black/40"
+                                className="w-full h-auto block bg-black/40"
                                 referrerPolicy="no-referrer"
                               />
                               <p className="px-3 py-2 text-[10px] text-green-400 font-mono flex items-center gap-1 truncate">
