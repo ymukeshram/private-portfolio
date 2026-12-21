@@ -68,9 +68,10 @@ export default function Projects() {
         <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
           {displayProjects.map((project) => (
             <motion.div
+              layout
               key={project.id || project.title}
-              whileHover={{ y: -8 }}
-              className="glass rounded-2xl overflow-hidden group border border-white/5 hover:border-neon-blue/30 transition-colors duration-300"
+              whileHover={{ y: -10 }}
+              className="glass rounded-2xl overflow-hidden group border border-white/5 hover:border-neon-blue/30 transition-all duration-500"
             >
               <div className="block h-full">
                 <div className="relative w-full overflow-hidden bg-dark-bg/60">
