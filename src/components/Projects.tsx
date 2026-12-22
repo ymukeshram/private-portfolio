@@ -16,54 +16,21 @@ function formatDescriptionPoints(raw?: string): string[] {
   return parts;
 }
 
+let cachedProjects: any[] = [];
+
 export default function Projects() {
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>(() => cachedProjects);
 
   useEffect(() => {
     const q = query(collection(db, 'projects'), orderBy('createdAt', 'desc'));
     return onSnapshot(q, (snapshot) => {
-      setProjects(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      cachedProjects = items;
+      setProjects(items);
     });
   }, []);
 
-  const displayProjects = projects.length > 0 ? projects : [
-    {
-      id: 'd1',
-      title: 'Voice-Based Medical Assistant',
-      description: 'Developed a voice-enabled medical assistant chatbot that provides basic healthcare information and symptom-based responses. Implemented speech recognition and text-to-speech modules for seamless hands-free interaction.',
-      tech: ['Python', 'NLP', 'Speech Recognition', 'Google Colab'],
-      image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?q=80&w=1200&auto=format&fit=crop',
-      github: '#',
-      live: '#'
-    },
-    {
-      id: 'd2',
-      title: 'AI Workflow Automation',
-      description: 'Automated complex business workflows using n8n and integrated various AI-driven solutions for efficiency.',
-      tech: ['n8n', 'AI Integration', 'Cloud Tech'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-      github: '#',
-      live: '#'
-    },
-    {
-      id: 'd3',
-      title: 'GITAM AI Chatbot',
-      description: 'Created a specialized AI chatbot for GITAM College to assist students and faculty with college-related queries.',
-      tech: ['Python', 'LLMs', 'NLP', 'Gitam API'],
-      image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop',
-      github: '#',
-      live: '#'
-    },
-    {
-      id: 'd4',
-      title: 'Automated Insurance Quote',
-      description: 'Multi-agent system that generates quotes, gives predictions, and provides suggestions using LLMs.',
-      tech: ['Python', 'Flask', 'LLMs', 'Multi-Agent'],
-      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop',
-      github: '#',
-      live: '#'
-    }
-  ];
+  const displayProjects = projects;
 
   return (
     <section id="projects" className="py-24 px-6">

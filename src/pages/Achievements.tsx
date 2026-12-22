@@ -18,8 +18,10 @@ interface Achievement {
   proofUrl?: string;
 }
 
+let cachedAchievements: Achievement[] = [];
+
 export default function AchievementsPage() {
-  const [achievements, setAchievements] = useState<Achievement[]>([]);
+  const [achievements, setAchievements] = useState<Achievement[]>(() => cachedAchievements);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -29,7 +31,9 @@ export default function AchievementsPage() {
 
     const q = query(collection(db, 'achievements'), orderBy('createdAt', 'desc'));
     const unsubData = onSnapshot(q, (snapshot) => {
-      setAchievements(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement)));
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement));
+      cachedAchievements = items;
+      setAchievements(items);
     });
 
     return () => {

@@ -7,25 +7,23 @@ interface Skill {
   name: string;
 }
 
+let cachedSkills: Skill[] = [];
+
 export default function Skills() {
-  const [skills, setSkills] = useState<Skill[]>([]);
+  const [skills, setSkills] = useState<Skill[]>(() => cachedSkills);
 
   useEffect(() => {
     const qS = query(collection(db, 'skills'), orderBy('createdAt', 'desc'));
     const unsubS = onSnapshot(qS, (snapshot) => {
-      setSkills(snapshot.docs.map(doc => ({ id: doc.id, name: doc.data().name } as Skill)));
+      const items = snapshot.docs.map(doc => ({ id: doc.id, name: doc.data().name } as Skill));
+      cachedSkills = items;
+      setSkills(items);
     });
 
     return () => { unsubS(); };
   }, []);
 
-  // Fallback dummy skills if none in DB
-  const displaySkills = skills.length > 0 ? skills : [
-    { id: 'd1', name: 'React' },
-    { id: 'd2', name: 'TypeScript' },
-    { id: 'd3', name: 'Node.js' },
-    { id: 'd4', name: 'Python' }
-  ];
+  const displaySkills = skills;
 
   // Duplicate for smooth scrolling
   const midPoint = Math.ceil(displaySkills.length / 2);

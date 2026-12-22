@@ -14,13 +14,17 @@ interface Internship {
   createdAt: any;
 }
 
+let cachedInternships: Internship[] = [];
+
 export default function InternshipsSection() {
-  const [internships, setInternships] = useState<Internship[]>([]);
+  const [internships, setInternships] = useState<Internship[]>(() => cachedInternships);
 
   useEffect(() => {
     const q = query(collection(db, 'internships'), orderBy('createdAt', 'desc'));
     return onSnapshot(q, (snapshot) => {
-      setInternships(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Internship)));
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Internship));
+      cachedInternships = items;
+      setInternships(items);
     });
   }, []);
 

@@ -15,8 +15,10 @@ interface Skill {
   category?: string;
 }
 
+let cachedPageSkills: Skill[] = [];
+
 export default function SkillsPage() {
-  const [skills, setSkills] = useState<Skill[]>([]);
+  const [skills, setSkills] = useState<Skill[]>(() => cachedPageSkills);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -26,7 +28,9 @@ export default function SkillsPage() {
 
     const q = query(collection(db, 'skills'), orderBy('createdAt', 'desc'));
     const unsubData = onSnapshot(q, (snapshot) => {
-      setSkills(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Skill)));
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Skill));
+      cachedPageSkills = items;
+      setSkills(items);
     });
 
     return () => {
@@ -35,16 +39,7 @@ export default function SkillsPage() {
     };
   }, []);
 
-  const displaySkills = skills.length > 0 ? skills : [
-    { id: 'd1', name: 'React', category: 'Frontend' },
-    { id: 'd2', name: 'TypeScript', category: 'Frontend' },
-    { id: 'd3', name: 'Node.js', category: 'Backend' },
-    { id: 'd4', name: 'Python', category: 'Backend' },
-    { id: 'd5', name: 'Firebase', category: 'Tools' },
-    { id: 'd6', name: 'Tailwind', category: 'Frontend' },
-    { id: 'd7', name: 'Java', category: 'Backend' },
-    { id: 'd8', name: 'SQL', category: 'Tools' }
-  ];
+  const displaySkills = skills;
 
 
   return (
