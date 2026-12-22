@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { db } from '../lib/firebase';
-import { normalizeImageUrl } from '../lib/imageUrl';
+import { normalizeImageUrl, preloadImages } from '../lib/imageUrl';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 
 function formatDescriptionPoints(raw?: string): string[] {
@@ -26,6 +26,7 @@ export default function Projects() {
     return onSnapshot(q, (snapshot) => {
       const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       cachedProjects = items;
+      preloadImages(items.map((p: any) => p.image));
       setProjects(items);
     });
   }, []);
@@ -55,6 +56,8 @@ export default function Projects() {
                   <img 
                     src={normalizeImageUrl(project.image)} 
                     alt={project.title} 
+                    loading="eager"
+                    decoding="sync"
                     className="w-full h-auto block group-hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                   />

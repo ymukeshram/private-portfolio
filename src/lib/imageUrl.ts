@@ -20,3 +20,22 @@ export function normalizeImageUrl(rawUrl?: string): string {
 
   return url;
 }
+
+const preloadedImages = new Map<string, HTMLImageElement>();
+
+/**
+ * Preloads and retains decoded Image instances in memory so route switches
+ * render project thumbnails immediately without re-fetching or flicker.
+ */
+export function preloadImages(urls: (string | undefined)[]): void {
+  if (typeof window === 'undefined') return;
+  for (const raw of urls) {
+    const normalized = normalizeImageUrl(raw);
+    if (!normalized || preloadedImages.has(normalized)) continue;
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'sync';
+    img.src = normalized;
+    preloadedImages.set(normalized, img);
+  }
+}
