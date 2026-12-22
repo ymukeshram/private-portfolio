@@ -4,7 +4,7 @@
 
 **A sleek, dark-mode personal portfolio for Yenduri Mukesh Ram — Data Science Undergraduate & AI Enthusiast — powered by React, TypeScript, Three.js, and Firebase.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=00f2ff)](https://private-portfolio-seven.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=00f2ff)](https://ymukeshram.vercel.app/)
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
@@ -12,7 +12,7 @@
 [![Three.js](https://img.shields.io/badge/Three.js-3D_Starfield-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![Firebase](https://img.shields.io/badge/Firebase-Firestore_%26_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-[View Live Site](https://private-portfolio-seven.vercel.app/) · [Explore Projects](https://github.com/ymukeshram/private-portfolio) · [Contact](mailto:Ymukeshram@gmail.com)
+[View Live Site](https://ymukeshram.vercel.app/) · [Explore Projects](https://github.com/ymukeshram/private-portfolio) · [Contact](mailto:Ymukeshram@gmail.com)
 
 </div>
 
