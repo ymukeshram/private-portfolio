@@ -6,6 +6,16 @@ import { db } from '../lib/firebase';
 import { normalizeImageUrl } from '../lib/imageUrl';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 
+function formatDescriptionPoints(raw?: string): string[] {
+  const text = (raw || '').trim();
+  if (!text) return [];
+  const parts = text
+    .split(/\r?\n+|(?=\s+\d+\.\s)/)
+    .map(p => p.replace(/^\s*(?:\d+\.|[-•*])\s*/, '').trim())
+    .filter(Boolean);
+  return parts;
+}
+
 export default function Projects() {
   const [projects, setProjects] = useState<any[]>([]);
 
@@ -103,9 +113,41 @@ export default function Projects() {
                     </div>
                   </div>
                   
-                  <p className="text-white/60 text-sm mb-6">
-                    {project.description}
-                  </p>
+                  {(() => {
+                    const points = formatDescriptionPoints(project.description);
+                    if (points.length <= 1) {
+                      return (
+                        <p className="text-white/60 text-sm leading-relaxed mb-6">
+                          {project.description}
+                        </p>
+                      );
+                    }
+                    return (
+                      <ul className="space-y-2.5 mb-6 text-sm leading-relaxed text-white/60">
+                        {points.map((point, i) => {
+                          const colonIdx = point.indexOf(':');
+                          const hasTitle = colonIdx > 0 && colonIdx < 60;
+                          return (
+                            <li key={i} className="flex items-start gap-2.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-neon-blue mt-2 shrink-0" />
+                              <span>
+                                {hasTitle ? (
+                                  <>
+                                    <strong className="text-white/90 font-semibold">
+                                      {point.slice(0, colonIdx + 1)}
+                                    </strong>
+                                    {point.slice(colonIdx + 1)}
+                                  </>
+                                ) : (
+                                  point
+                                )}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    );
+                  })()}
                   
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((t: string) => (
