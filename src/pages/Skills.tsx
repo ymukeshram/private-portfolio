@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
-import { db, auth } from '../lib/firebase';
+import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
-import { Code2, Edit3 } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
-
-const ADMIN_EMAIL = 'ymukeshram@gmail.com';
+import { Code2 } from 'lucide-react';
 
 interface Skill {
   id: string;
@@ -19,13 +15,8 @@ let cachedPageSkills: Skill[] = [];
 
 export default function SkillsPage() {
   const [skills, setSkills] = useState<Skill[]>(() => cachedPageSkills);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const unsubAuth = onAuthStateChanged(auth, (user) => {
-      setIsAdmin(user?.email === ADMIN_EMAIL);
-    });
-
     const q = query(collection(db, 'skills'), orderBy('createdAt', 'desc'));
     const unsubData = onSnapshot(q, (snapshot) => {
       const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Skill));
@@ -34,7 +25,6 @@ export default function SkillsPage() {
     });
 
     return () => {
-      unsubAuth();
       unsubData();
     };
   }, []);
@@ -57,22 +47,6 @@ export default function SkillsPage() {
               My <span className="text-gradient">Skills</span>
             </motion.h1>
             <div className="w-24 h-1.5 bg-neon-blue rounded-full" />
-            
-            {isAdmin && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-8"
-              >
-                <Link 
-                  to="/admin" 
-                  className="inline-flex items-center gap-2 px-6 py-2 bg-neon-blue text-dark-bg font-bold rounded-full hover:scale-105 transition-transform"
-                >
-                  <Edit3 size={18} />
-                  Edit Skills
-                </Link>
-              </motion.div>
-            )}
 
             <p className="text-white/40 mt-6 max-w-2xl text-lg">
               A comprehensive list of my technical proficiencies and technologies I've mastered over the years.

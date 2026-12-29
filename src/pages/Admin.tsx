@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { normalizeImageUrl } from '../lib/imageUrl';
-import { auth, googleProvider, db, storage, ADMIN_EMAIL } from '../lib/firebase';
+import { auth, googleProvider, storage } from '../lib/firebaseAdmin';
+import { db, ADMIN_EMAIL } from '../lib/firebase';
 import { signInWithPopup, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { 
   collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp 
@@ -14,6 +15,16 @@ import {
 
 export default function Admin() {
   const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
+  }, []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [internships, setInternships] = useState<any[]>([]);

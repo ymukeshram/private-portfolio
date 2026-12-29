@@ -42,7 +42,6 @@ export default function InternshipsSection() {
           <div className="text-center py-20 glass rounded-3xl">
             <Briefcase className="w-16 h-16 text-white/10 mx-auto mb-4" />
             <p className="text-white/40 text-xl font-display">No internships added yet.</p>
-            <p className="text-white/20 mt-2">Log in to the admin panel to add your experiences.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-8">

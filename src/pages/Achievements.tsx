@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
-import { db, auth } from '../lib/firebase';
+import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
-import { Award, Edit3, Calendar, Building2, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
-
-const ADMIN_EMAIL = 'ymukeshram@gmail.com';
+import { Award, Calendar, Building2, ExternalLink } from 'lucide-react';
 
 interface Achievement {
   id: string;
@@ -22,13 +18,8 @@ let cachedAchievements: Achievement[] = [];
 
 export default function AchievementsPage() {
   const [achievements, setAchievements] = useState<Achievement[]>(() => cachedAchievements);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const unsubAuth = onAuthStateChanged(auth, (user) => {
-      setIsAdmin(user?.email === ADMIN_EMAIL);
-    });
-
     const q = query(collection(db, 'achievements'), orderBy('createdAt', 'desc'));
     const unsubData = onSnapshot(q, (snapshot) => {
       const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement));
@@ -37,7 +28,6 @@ export default function AchievementsPage() {
     });
 
     return () => {
-      unsubAuth();
       unsubData();
     };
   }, []);
@@ -59,22 +49,6 @@ export default function AchievementsPage() {
               My <span className="text-gradient">Achievements</span>
             </motion.h1>
             <div className="w-24 h-1.5 bg-neon-blue rounded-full" />
-            
-            {isAdmin && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-8"
-              >
-                <Link 
-                  to="/admin" 
-                  className="inline-flex items-center gap-2 px-6 py-2 bg-neon-blue text-dark-bg font-bold rounded-full hover:scale-105 transition-transform"
-                >
-                  <Edit3 size={18} />
-                  Edit Achievements
-                </Link>
-              </motion.div>
-            )}
 
             <p className="text-white/40 mt-6 max-w-2xl text-lg">
               Recognitions, awards, and milestones reached throughout my academic and professional journey.

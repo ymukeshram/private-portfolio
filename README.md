@@ -28,7 +28,7 @@
 
 - **Zero-Delay Instant Navigation** — No splash screens or scroll-locked reveals; sections and pages mount immediately, and the 3D starfield stays mounted across route transitions.
 - **Interactive 3D Starfield (`BackgroundParticles`)** — A 7,000-star WebGL canvas built with `@react-three/fiber` and `@react-three/drei` that rotates continuously and reacts smoothly to cursor movement.
-- **Real-Time Firebase CMS (`/admin`)** — Live `onSnapshot` listeners sync **Skills**, **Projects**, **Internships**, **Certifications**, and **Achievements** directly from Firestore, with a dedicated `/admin` CRUD dashboard protected by Firebase Auth.
+- **Real-Time Firebase CMS** — Live `onSnapshot` listeners sync **Skills**, **Projects**, **Internships**, **Certifications**, and **Achievements** directly from Firestore.
 - **Searchable Certifications Hub** — Filter 27+ industry & academic certifications (Microsoft, Cisco, ServiceNow, HackerRank, Accenture, and more) in real time by name or issuer.
 - **Dual-Row Technical Arsenal Marquee** — Opposing infinite-scroll skill bands on the home page plus a full categorized grid on `/skills`.
 - **Responsive Glassmorphic UI** — Custom `#050505` dark theme, Space Grotesk & Inter typography, animated gradient text, and mobile-friendly navigation.
@@ -45,7 +45,6 @@
 | `/internships` | **Internships** | Detailed internship roles, technologies, and experience certificates |
 | `/certifications` | **Certifications** | Searchable & issuer-filterable certification gallery |
 | `/achievements` | **Achievements** | Awards, milestones, and proof links |
-| `/admin` | **Admin Panel** | Authenticated CRUD dashboard for managing portfolio content |
 
 ---
 
